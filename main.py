@@ -44,6 +44,11 @@ async def calc(message: Message):
     await message.answer(f"{message.text}={code}")
 
 
+@dp.message(F.sticker)
+async def command_sticker(message: Message):
+    await message.answer_sticker("CAACAgQAAxkBAAMLayIhbLeZZjVzrRGnkoVwds4GWDwAArIXAALSywhS9vMMpeEywSk9BA")
+
+
 @dp.message(F.text)
 async def get_text(message: Message):
     if message.text == "hi" or message.text == "salom":

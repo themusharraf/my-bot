@@ -38,12 +38,6 @@ async def command_time(message: Message):
     await message.answer(f"Hozirgi sana: {sana} vaqt: {vaqt}")
 
 
-@dp.message(F.text)
-async def calc(message: Message):
-    code = eval(message.text)
-    await message.answer(f"{message.text}={code}")
-
-
 @dp.message(F.sticker)
 async def command_sticker(message: Message):
     await message.answer_sticker("CAACAgQAAxkBAAMLayIhbLeZZjVzrRGnkoVwds4GWDwAArIXAALSywhS9vMMpeEywSk9BA")
@@ -51,12 +45,14 @@ async def command_sticker(message: Message):
 
 @dp.message(F.text)
 async def get_text(message: Message):
-    if message.text == "hi" or message.text == "salom":
+    if message.text[0].isdigit():
+        code = eval(message.text)
+        await message.answer(f"{message.text}={code}")
+    elif message.text == "hi" or message.text == "salom":
         await message.reply("Hi 👋️ nima gap")
     elif message.text == "nima gap":
         await message.reply("nima gap 😅")
-    else:
-        await message.reply("🫨")
+
 
 
 @dp.message(F.photo)

@@ -2,6 +2,7 @@ import os
 import asyncio
 import logging
 
+from datetime import datetime
 from dotenv import load_dotenv
 from aiogram.types import Message
 from aiogram import Bot, Dispatcher, F
@@ -25,6 +26,24 @@ async def command_help(message: Message):
     await message.answer("Salom sizga nima yordam bera olaman!")
 
 
+@dp.message(Command("about"))
+async def command_about(message: Message):
+    await message.answer("My name is Musharraf I'm AI Software Engineer")
+
+
+@dp.message(Command("time"))
+async def command_time(message: Message):
+    sana = datetime.now().strftime("%Y-%m-%d")
+    vaqt = datetime.now().strftime("%H:%M:%S")
+    await message.answer(f"Hozirgi sana: {sana} vaqt: {vaqt}")
+
+
+@dp.message(F.text)
+async def calc(message: Message):
+    code = eval(message.text)
+    await message.answer(f"{message.text}={code}")
+
+
 @dp.message(F.text)
 async def get_text(message: Message):
     if message.text == "hi" or message.text == "salom":
@@ -37,8 +56,7 @@ async def get_text(message: Message):
 
 @dp.message(F.photo)
 async def get_photo(message: Message):
-    await message.answer_photo(IMAGE,caption="Ha rasm yaxshi")
-
+    await message.answer_photo(IMAGE, caption="Ha rasm yaxshi")
 
 
 async def main():
